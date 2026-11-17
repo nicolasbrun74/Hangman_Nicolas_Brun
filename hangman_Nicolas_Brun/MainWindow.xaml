@@ -147,7 +147,7 @@
                FontWeight="Bold"
                Foreground="Black"
                HorizontalAlignment="Center"
-               Margin="0,-15,-55,0"/>   
+               Margin="0,-15,-50,0"/>   
 
         </Grid>
         <Grid.Resources>
