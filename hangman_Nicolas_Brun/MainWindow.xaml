@@ -5,35 +5,44 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:hangman_Nicolas_Brun"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="540" Width="960">
 
     <Grid Background="#FDF4C8">
 
         <Grid.RowDefinitions>
             <RowDefinition Height="75"/>
-            <RowDefinition Height="300"/>
+            <RowDefinition Height="*"/>
             <RowDefinition Height="75"/>
         </Grid.RowDefinitions>
 
-        <Image x:Name="back" HorizontalAlignment="Center" Height="450" VerticalAlignment="Top" Source= "/Image/Fond_Jungle.png" Grid.RowSpan="3" Width="800"/>
+        <Image x:Name="fond_jungle"
+           Source="/Image/Fond_Jungle.png"
+           Grid.Row="0"
+           Grid.RowSpan="3"
+           Stretch="Fill"
+           HorizontalAlignment="Stretch"
+           VerticalAlignment="Stretch"
+           Panel.ZIndex="0"/>
+
+        <!-- Tous tes autres éléments ici -->
+
 
 
         <TextBlock Grid.Row="0"
                    Text="HANGMAN"
-                   FontSize="30"
+                   FontSize="35"
                    FontWeight="Bold"
                    Foreground="black"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Top" Margin="0,28,0,0" Height="40" Width="162"/>
+                   VerticalAlignment="Top" Margin="385,28,385,0" Height="47"/>
 
-        <Button Grid.Row="0"
+        <Button
             Content="Nouveau mot"
-            Width="130"
-            Height="35"
-            HorizontalAlignment="Right"
-            VerticalAlignment="Top"
-            Margin="0,10,15,0"
-            FontSize="16"
+            Width="145"
+            Height="55"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center"
+            Margin="800,0,0,0"
+            FontSize="20"
             FontWeight="Bold"
             Background="#F3E5AB"       
             Click="bouton_nouveauMot_click"/>
@@ -44,71 +53,75 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Image x:Name="Img_Pendu1" HorizontalAlignment="Left" Height="250" VerticalAlignment="Top" Source= "/Image/pendu_0_potence.png" Margin="130,-10,0,0"/>
-            <Image x:Name="Img_Pendu2" HorizontalAlignment="Left" Height="250" VerticalAlignment="Top" Source= "/Image/pendu_1_tete.png" Margin="130,-10,0,0"/>
-            <Image x:Name="Img_Pendu3" HorizontalAlignment="Left" Height="250" VerticalAlignment="Top" Source= "/Image/pendu_2_corps.png" Margin="130,-10,0,0"/>
-            <Image x:Name="Img_Pendu4" HorizontalAlignment="Left" Height="250" VerticalAlignment="Top" Source= "/Image/pendu_3_jambe_gauche.png" Margin="130,-10,0,0"/>
-            <Image x:Name="Img_Pendu5" HorizontalAlignment="Left" Height="250" VerticalAlignment="Top" Source= "/Image/pendu_4_jambes.png" Margin="130,-10,0,0"/>
-            <Image x:Name="Img_Pendu6" HorizontalAlignment="Left" Height="250" VerticalAlignment="Top" Source= "/Image/pendu_5_bras_gauche.png" Margin="130,-10,0,0"/>
-            <Image x:Name="Img_Pendu7" HorizontalAlignment="Left" Height="250" VerticalAlignment="Top" Source= "/Image/pendu_6_singe_complet.png" Margin="130,-10,0,0"/>
+            <Image x:Name="Img_Pendu1" HorizontalAlignment="Left" Height="332" VerticalAlignment="Top" Source= "/Image/pendu_0_potence.png" Margin="130,-10,0,0" Width="323"/>
+            <Image x:Name="Img_Pendu2" HorizontalAlignment="Left" Height="332" VerticalAlignment="Top" Source= "/Image/pendu_1_tete.png" Margin="130,-10,0,0" Width="323"/>
+            <Image x:Name="Img_Pendu3" HorizontalAlignment="Left" Height="332" VerticalAlignment="Top" Source= "/Image/pendu_2_corps.png" Margin="130,-10,0,0" Width="323"/>
+            <Image x:Name="Img_Pendu4" HorizontalAlignment="Left" Height="332" VerticalAlignment="Top" Source= "/Image/pendu_3_jambe_gauche.png" Margin="130,-10,0,0" Width="323"/>
+            <Image x:Name="Img_Pendu5" HorizontalAlignment="Left" Height="332" VerticalAlignment="Top" Source= "/Image/pendu_4_jambes.png" Margin="130,-10,0,0" Width="323"/>
+            <Image x:Name="Img_Pendu6" HorizontalAlignment="Left" Height="332" VerticalAlignment="Top" Source= "/Image/pendu_5_bras_gauche.png" Margin="130,-10,0,0" Width="323"/>
+            <Image x:Name="Img_Pendu7" HorizontalAlignment="Left" Height="332" VerticalAlignment="Top" Source= "/Image/pendu_6_singe_complet.png" Margin="130,-10,0,0" Width="323"/>
 
 
 
 
 
             <!--**************************************** Zone Keypad *****************************************************-->
-            <Grid Margin="101,0,47,-1" Grid.Column="1" >
+            <Grid Margin="101,-15,47,-1" Grid.Column="1" >
                 <Grid.RowDefinitions>
-                    <RowDefinition/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                </Grid.RowDefinitions>
+                    <RowDefinition Height="60"/>
+                    <RowDefinition Height="60"/>
+                    <RowDefinition Height="60"/>
+                    <RowDefinition Height="60"/>
+                    <RowDefinition Height="60"/>
+                    <RowDefinition Height="60"/>
+                    <RowDefinition Height="60"/>
+                    </Grid.RowDefinitions>
 
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="60"/>
                 </Grid.ColumnDefinitions>
 
-                <Button Grid.Row="0" Grid.Column="0" Content="A" Margin="-50,3,56,3" FontWeight="Bold" Click="bouton_a_Click" Background="#F3E5AB"/>
-                <Button Grid.Row="0" Content="B" Margin="13,3,57,3" FontWeight="Bold" Click="bouton_b_Click" Grid.ColumnSpan="2" Background="#F3E5AB"/>
-                <Button Grid.Row="0" Grid.Column="1" Content="C" Margin="12,3,56,3" FontWeight="Bold" Click="bouton_c_Click" Grid.ColumnSpan="2" Background="#F3E5AB"/>
-                <Button Grid.Row="0" Grid.Column="2" Content="D" Margin="13,3,56,3" FontWeight="Bold" Click="bouton_d_Click" Grid.ColumnSpan="2" Background="#F3E5AB"/>
+                <Button Grid.Row="0" Grid.Column="0" Content="A" Click="bouton_a_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                <Button Grid.Row="0" Grid.Column="1" Content="B" Click="bouton_b_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                <Button Grid.Row="0" Grid.Column="2" Content="C" Click="bouton_c_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                <Button Grid.Row="0" Grid.Column="3" Content="D" Click="bouton_d_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
 
-                <Button Grid.Row="1" Grid.Column="0" Content="E" Margin="-50,3,56,3" FontWeight="Bold" Click="bouton_e_Click" Background="#F3E5AB"/>
-                <Button Grid.Row="1" Content="F" Margin="13,3,57,3" FontWeight="Bold" Click="bouton_f_Click" Grid.ColumnSpan="2" Background="#F3E5AB"/>
-                <Button Grid.Row="1" Grid.Column="1" Content="G" Margin="12,3,56,3" FontWeight="Bold" Click="bouton_g_Click" Grid.ColumnSpan="2" Background="#F3E5AB"/>
-                <Button Grid.Row="1" Grid.Column="2" Content="H" Margin="13,3,56,3" FontWeight="Bold" Click="bouton_h_Click" Grid.ColumnSpan="2" Background="#F3E5AB"/>
+                <!-- Ligne 2 -->
+                <Button Grid.Row="1" Grid.Column="0" Content="E" Click="bouton_e_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                <Button Grid.Row="1" Grid.Column="1" Content="F" Click="bouton_f_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                <Button Grid.Row="1" Grid.Column="2" Content="G" Click="bouton_g_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                <Button Grid.Row="1" Grid.Column="3" Content="H" Click="bouton_h_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
 
-                <Button Grid.Row="2" Grid.Column="0" Content="I" Margin="-50,3,56,3" FontWeight="Bold" Click="bouton_i_Click" Background="#F3E5AB"/>
-                <Button Grid.Row="2" Content="J" Margin="13,3,57,3" FontWeight="Bold" Click="bouton_j_Click" Grid.ColumnSpan="2" Background="#F3E5AB"/>
-                <Button Grid.Row="2" Grid.Column="1" Content="K" Margin="12,3,56,3" FontWeight="Bold" Click="bouton_k_Click" Grid.ColumnSpan="2" Background="#F3E5AB"/>
-                <Button Grid.Row="2" Grid.Column="2" Content="L" Margin="13,3,56,3" FontWeight="Bold" Click="bouton_l_Click" Grid.ColumnSpan="2" Background="#F3E5AB"/>
+                <!-- Ligne 3 -->
+                <Button Grid.Row="2" Grid.Column="0" Content="I" Click="bouton_i_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                <Button Grid.Row="2" Grid.Column="1" Content="J" Click="bouton_j_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                <Button Grid.Row="2" Grid.Column="2" Content="K" Click="bouton_k_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                <Button Grid.Row="2" Grid.Column="3" Content="L" Click="bouton_l_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
 
-                <Button Grid.Row="3" Grid.Column="0" Content="M" Margin="-50,3,56,3" FontWeight="Bold" Click="bouton_m_Click" Background="#F3E5AB"/>
-                <Button Grid.Row="3" Content="N" Margin="13,3,57,3" FontWeight="Bold" Click="bouton_n_Click" Grid.ColumnSpan="2" Background="#F3E5AB"/>
-                <Button Grid.Row="3" Grid.Column="1" Content="O" Margin="12,3,56,3" FontWeight="Bold" Click="bouton_o_Click" Grid.ColumnSpan="2" Background="#F3E5AB"/>
-                <Button Grid.Row="3" Grid.Column="2" Content="P" Margin="13,3,56,3" FontWeight="Bold" Click="bouton_p_Click" Grid.ColumnSpan="2" Background="#F3E5AB"/>
+                <!-- Ligne 4 -->
+                <Button Grid.Row="3" Grid.Column="0" Content="M" Click="bouton_m_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                <Button Grid.Row="3" Grid.Column="1" Content="N" Click="bouton_n_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                <Button Grid.Row="3" Grid.Column="2" Content="O" Click="bouton_o_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                <Button Grid.Row="3" Grid.Column="3" Content="P" Click="bouton_p_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
 
-                <Button Grid.Row="4" Grid.Column="0" Content="Q" Margin="-50,3,56,3" FontWeight="Bold" Click="bouton_q_Click" Background="#F3E5AB"/>
-                <Button Grid.Row="4" Content="R" Margin="13,3,57,3" FontWeight="Bold" Click="bouton_r_Click" Grid.ColumnSpan="2" Background="#F3E5AB"/>
-                <Button Grid.Row="4" Grid.Column="1" Content="S" Margin="12,3,56,3" FontWeight="Bold" Click="bouton_s_Click" Grid.ColumnSpan="2" Background="#F3E5AB"/>
-                <Button Grid.Row="4" Grid.Column="2" Content="T" Margin="13,3,56,3" FontWeight="Bold" Click="bouton_t_Click" Grid.ColumnSpan="2" Background="#F3E5AB"/>
+                <!-- Ligne 5 -->
+                <Button Grid.Row="4" Grid.Column="0" Content="Q" Click="bouton_q_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                <Button Grid.Row="4" Grid.Column="1" Content="R" Click="bouton_r_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                <Button Grid.Row="4" Grid.Column="2" Content="S" Click="bouton_s_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                <Button Grid.Row="4" Grid.Column="3" Content="T" Click="bouton_t_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
 
-                <Button Grid.Row="5" Grid.Column="0" Content="U" Margin="-50,3,53,3" FontWeight="Bold" Click="bouton_u_Click" Background="#F3E5AB"/>
-                <Button Grid.Row="5" Content="V" Margin="13,3,57,3" FontWeight="Bold" Click="bouton_v_Click" Grid.ColumnSpan="2" Background="#F3E5AB"/>
-                <Button Grid.Row="5" Grid.Column="1" Content="W" Margin="12,3,56,3" FontWeight="Bold" Click="bouton_w_Click" Grid.ColumnSpan="2" Background="#F3E5AB"/>
-                <Button Grid.Row="5" Grid.Column="2" Content="X" Margin="13,3,56,3" FontWeight="Bold" Click="bouton_x_Click" Grid.ColumnSpan="2" Background="#F3E5AB"/>
+                <!-- Ligne 6 -->
+                <Button Grid.Row="5" Grid.Column="0" Content="U" Click="bouton_u_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                <Button Grid.Row="5" Grid.Column="1" Content="V" Click="bouton_v_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                <Button Grid.Row="5" Grid.Column="2" Content="W" Click="bouton_w_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                <Button Grid.Row="5" Grid.Column="3" Content="X" Click="bouton_x_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
 
-                <Button Grid.Row="6" Grid.Column="0" Content="Y" Margin="-50,3,56,3" FontWeight="Bold" Click="bouton_y_Click" Background="#F3E5AB"/>
-                <Button Grid.Row="6" Content="Z" Margin="13,3,56,3" FontWeight="Bold" Click="bouton_z_Click" Grid.ColumnSpan="2" Background="#F3E5AB"/>
-                <Button Grid.Row="6" Grid.Column="1" Content="" Margin="13,3,56,3" FontWeight="Bold" Grid.ColumnSpan="2" Background="#F3E5AB"/>
-                <Button Grid.Row="6" Grid.Column="2" Content="" Margin="13,3,56,3" FontWeight="Bold" Grid.ColumnSpan="2" Background="#F3E5AB"/>
+                <!-- Ligne 7 -->
+                <Button Grid.Row="6" Grid.Column="0" Content="Y" Click="bouton_y_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                <Button Grid.Row="6" Grid.Column="1" Content="Z" Click="bouton_z_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
 
             </Grid>
 
@@ -134,20 +147,20 @@
                 VerticalAlignment="Center">
 
                 <TextBlock Text="Mot à deviner :"
-                   FontSize="22"
+                   FontSize="30"
                    FontWeight="Bold"
                    Foreground="Black"
                    HorizontalAlignment="Center"
-                   Margin="80,-40,0,0"/>
+                   Margin="100,-50,0,0"/>
 
             </StackPanel>
             <TextBlock x:Name="txtMot"
                Text="_ _ _ _ _"
-               FontSize="40"
+               FontSize="50"
                FontWeight="Bold"
                Foreground="Black"
                HorizontalAlignment="Center"
-               Margin="0,-15,-50,0"/>   
+               Margin="0,-25,-50,0"/>
 
         </Grid>
         <Grid.Resources>
