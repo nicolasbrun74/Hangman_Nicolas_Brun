@@ -17,6 +17,7 @@
     <None Remove="Image\pendu_4_jambes.png" />
     <None Remove="Image\pendu_5_bras_gauche.png" />
     <None Remove="Image\pendu_6_singe_complet.png" />
+    <None Remove="Ressource\mot_pendu.txt" />
   </ItemGroup>
 
   <ItemGroup>
@@ -44,6 +45,9 @@
     <Resource Include="Image\pendu_6_singe_complet.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
+    <Content Include="Ressource\mot_pendu.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
   <ItemGroup>

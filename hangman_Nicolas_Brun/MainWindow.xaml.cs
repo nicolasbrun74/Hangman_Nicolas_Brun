@@ -1,16 +1,9 @@
-﻿using System.Text;
-using System.Timers;
+﻿using System.IO;
+using System.Security.Policy;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using System.Windows.Threading;
-using System.IO;
 
 
 namespace hangman_Nicolas_Brun
@@ -20,12 +13,14 @@ namespace hangman_Nicolas_Brun
     /// </summary>
     public partial class MainWindow : Window
     {
+
+        //<!--**************************************** Zone variables *****************************************************-->
+
         private Random random = new Random();
         MediaPlayer playMedia = new MediaPlayer();
 
         private DispatcherTimer timer;
         private int tempsRestant = 60;
-
 
         // Mot à deviner
         private string motADeviner;
@@ -48,6 +43,10 @@ namespace hangman_Nicolas_Brun
         // Tableau des thèmes et des mots
         private List<string> mots = new List<string>();
 
+        //<!--**************************************** Fin Zone variables *****************************************************-->
+
+
+        //<!--**************************************** Zone constructeur *****************************************************-->
 
         public MainWindow()
         {
@@ -68,13 +67,15 @@ namespace hangman_Nicolas_Brun
             NouveauMot();
         }
 
+        //<!--**************************************** Fin Zone constructeur *****************************************************-->
+
+        //<!--**************************************** Zone Chargement des mots *****************************************************-->
+
         private void ChargerMots()
         {
-            using (var MyFile = File.OpenText(@"Resource/motsPendu.txt"))
+            using (var MyFile = File.OpenText(@"Ressource/mot_pendu.txt"))
             {
                 string TxtContent = null;
-
-                int lineNo = 0;
 
                 do
                 {
@@ -85,12 +86,13 @@ namespace hangman_Nicolas_Brun
                         mots.Add(TxtContent);
                     }
 
-                    lineNo += 1;
-
                 } while (TxtContent != null);
             }
         }
 
+        //<!--**************************************** Fin Zone Chargement des mots *****************************************************-->
+
+        //<!--**************************************** Zone Chronomètre *****************************************************-->
 
         private void timer_tick(object sender, EventArgs e)
         {
@@ -106,6 +108,8 @@ namespace hangman_Nicolas_Brun
                 MessageBox.Show("Temps écoulé ! Tu as perdu !");
             }
         }
+
+        //<!--**************************************** Fin Zone Chronomètre *****************************************************-->
 
         private void NouveauMot()
 {
@@ -205,7 +209,7 @@ namespace hangman_Nicolas_Brun
 
         private void VerifierLettre(char lettre, Button bouton)
         {
-            if (partieTerminee == true)
+            if (partieTerminee)
             {
                 return;
             }
