@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using System.Timers;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -8,6 +9,9 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Windows.Threading;
+using System.IO;
+
 
 namespace hangman_Nicolas_Brun
 {
@@ -17,6 +21,11 @@ namespace hangman_Nicolas_Brun
     public partial class MainWindow : Window
     {
         private Random random = new Random();
+        MediaPlayer playMedia = new MediaPlayer();
+
+        private DispatcherTimer timer;
+        private int tempsRestant = 60;
+
 
         // Mot à deviner
         private string motADeviner;
@@ -37,46 +46,72 @@ namespace hangman_Nicolas_Brun
         private string lettresUtilisees = "";
 
         // Tableau des thèmes et des mots
-        private string[] mots =
-        {
-            // SPORT
-            "football", "basketball", "tennis", "natation",
-            "rugby", "volleyball", "cyclisme", "boxe",
-            "handball", "ski",
+        private List<string> mots = new List<string>();
 
-            // JEUX VIDEO
-            "minecraft", "fortnite", "pokemon", "roblox",
-            "gta", "zelda", "valorant", "fifa",
-            "rocketleague", "overwatch",
-
-            // ANIMAUX
-            "elephant", "girafe", "crocodile", "kangourou",
-            "dauphin", "tigre", "lion", "perroquet",
-            "pingouin", "singe",
-
-            // FOOTBALLEURS
-            "messi", "ronaldo", "mbappe", "neymar",
-            "zidane", "benzema", "haaland", "griezmann",
-            "ronaldinho", "pele",
-
-            // NOURRITURE
-            "pizza", "hamburger", "lasagne", "croissant",
-            "chocolat", "fromage", "spaghetti", "sandwich",
-            "crepe", "glace"
-        };
 
         public MainWindow()
         {
             InitializeComponent();
-            NouveauMot();
 
+            ChargerMots();
+
+            var uri = new Uri(@"Musique/Jungle_music.mp3", UriKind.Relative);
+
+            playMedia.Open(uri);
+            playMedia.Play();
+
+            // Initialisation du chronomètre
+            timer = new DispatcherTimer();
+            timer.Interval = new TimeSpan(0, 0, 1);
+            timer.Tick += new EventHandler(timer_tick);
+
+            NouveauMot();
+        }
+
+        private void ChargerMots()
+        {
+            using (var MyFile = File.OpenText(@"Resource/motsPendu.txt"))
+            {
+                string TxtContent = null;
+
+                int lineNo = 0;
+
+                do
+                {
+                    TxtContent = MyFile.ReadLine();
+
+                    if (TxtContent != null && TxtContent != "")
+                    {
+                        mots.Add(TxtContent);
+                    }
+
+                    lineNo += 1;
+
+                } while (TxtContent != null);
+            }
+        }
+
+
+        private void timer_tick(object sender, EventArgs e)
+        {
+            tempsRestant--;
+
+            txtTimer.Text = "Temps : " + tempsRestant + " s";
+
+            if (tempsRestant <= 0)
+            {
+                timer.Stop();
+                partieTerminee = true;
+
+                MessageBox.Show("Temps écoulé ! Tu as perdu !");
+            }
         }
 
         private void NouveauMot()
 {
-    // Choisir un nouveau mot au hasard
-    int index = random.Next(mots.Length);
-    motADeviner = mots[index];
+            // Choisir un nouveau mot au hasard
+            int index = random.Next(mots.Count);
+            motADeviner = mots[index];
 
     // Cacher les lettres
     motCache = "";
@@ -103,7 +138,13 @@ namespace hangman_Nicolas_Brun
 
     // Afficher le pendu
     AfficherPendu();
-}
+
+            tempsRestant = 60;
+            txtTimer.Text = "Temps : " + tempsRestant + " s";
+
+            timer.Stop();
+            timer.Start();
+        }
 
         private void ReinitialiserBoutons()
         {

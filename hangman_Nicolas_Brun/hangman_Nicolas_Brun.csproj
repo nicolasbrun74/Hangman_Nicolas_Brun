@@ -46,4 +46,10 @@
     </Resource>
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="Musique\Jungle_music.mp3">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

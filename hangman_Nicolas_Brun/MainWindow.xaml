@@ -6,6 +6,8 @@
         xmlns:local="clr-namespace:hangman_Nicolas_Brun"
         mc:Ignorable="d"
         Title="MainWindow" Height="540" Width="960">
+    
+    <!--**************************************** Zone fond ecran *****************************************************-->
 
     <Grid Background="#FDF4C8">
 
@@ -18,6 +20,8 @@
            VerticalAlignment="Stretch"
            Panel.ZIndex="0"/>
 
+    <!--**************************************** End of Zone fond ecran *****************************************************-->
+
         <Viewbox Stretch="Uniform">
 
             <Grid Width="960" Height="540">
@@ -28,34 +32,59 @@
                     <RowDefinition Height="75"/>
                 </Grid.RowDefinitions>
 
-                <!-- Tous tes autres éléments ici -->
+                <!--**************************************** Zone titre *****************************************************-->
 
 
-
-        <TextBlock Grid.Row="0"
+                <TextBlock Grid.Row="0"
                    Text="HANGMAN"
                    FontSize="33"
                    FontWeight="Bold"
                    Foreground="black"
                    VerticalAlignment="Top" Margin="385,28,363,0" Height="47"/>
+                
+                <!--**************************************** End of titre *****************************************************-->
 
-        <Button
-            Content="Nouveau mot"
-            Width="145"
-            Height="55"
-            HorizontalAlignment="Left"
-            VerticalAlignment="Center"
-            Margin="790,0,0,0"
-            FontSize="20"
-            FontWeight="Bold"
-            Background="#F3E5AB"       
-            Click="bouton_nouveauMot_click"/>
+                
+                <!--**************************************** Zone nouveau mot *****************************************************-->
+
+
+                <Button
+                    Content="Nouveau mot"
+                    Width="145"
+                    Height="55"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Margin="790,0,0,0"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Background="#F3E5AB"       
+                    Click="bouton_nouveauMot_click"/>
+
+                <!--**************************************** End of nouveau mot *****************************************************-->
+
+
+                <!--**************************************** Zone chronomètre *****************************************************-->
+
+                <TextBlock
+                    x:Name="txtTimer"
+                    Text="Temps : 60 s"
+                    FontSize="30"
+                    FontWeight="Bold"
+                    Foreground="Black"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Margin="71,31,0,0"/>
+
+                <!--**************************************** End of chronomètre *****************************************************-->
+
 
                 <Grid Grid.Row="1" Margin="0,25,0,0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
+
+                    <!--**************************************** Zone image *****************************************************-->
 
                     <Image x:Name="Img_Pendu1" HorizontalAlignment="Left" Height="332" VerticalAlignment="Top" Source= "/Image/pendu_0_potence.png" Margin="130,0,0,0" Width="323"/>
                     <Image x:Name="Img_Pendu2" HorizontalAlignment="Left" Height="332" VerticalAlignment="Top" Source= "/Image/pendu_1_tete.png" Margin="130,0,0,0" Width="323"/>
@@ -65,10 +94,10 @@
                     <Image x:Name="Img_Pendu6" HorizontalAlignment="Left" Height="332" VerticalAlignment="Top" Source= "/Image/pendu_5_bras_gauche.png" Margin="130,0,0,0" Width="323"/>
                     <Image x:Name="Img_Pendu7" HorizontalAlignment="Left" Height="332" VerticalAlignment="Top" Source= "/Image/pendu_6_singe_complet.png" Margin="130,0,0,0" Width="323"/>
 
+                    <!--**************************************** End of Zone image ******************************************************-->
 
 
-
-
+                    
                     <!--**************************************** Zone Keypad *****************************************************-->
                     <Grid Margin="60,-5,47,-1" Grid.Column="1" >
                         <Grid.RowDefinitions>
@@ -130,18 +159,16 @@
                     </Grid>
 
                     <!--**************************************** End of Zone Keypad ******************************************************-->
-
+                    
                 </Grid>
 
+                <!--**************************************** Zone mot à deviner *****************************************************-->
 
-                <!--****************************************  Vie restante *****************************************************-->
+                <Grid Grid.Row="2"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch">  
 
-
-        <Grid Grid.Row="2"
-      HorizontalAlignment="Stretch"
-      VerticalAlignment="Stretch">
-
-            <StackPanel Orientation="Vertical"
+                    <StackPanel Orientation="Vertical"
                 HorizontalAlignment="Left"
                 VerticalAlignment="Center">
 
@@ -161,7 +188,10 @@
                HorizontalAlignment="Center"
                Margin="50,-35,-50,0"/>
 
-        </Grid>
+               <!--**************************************** End of mot à deviner ******************************************************-->
+
+
+                </Grid>
         <Grid.Resources>
             <Style TargetType="{x:Type Button}">
                 <Setter Property="Margin" Value="5"/>
