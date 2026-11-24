@@ -24,6 +24,9 @@ namespace hangman_Nicolas_Brun
         // AJOUT : Mot affiché avec des tirets
         private string motCache;
 
+        private bool partieTerminee = false;
+
+
         // Nombre d'erreurs autorisées
         private int erreurs = 0;
 
@@ -70,36 +73,118 @@ namespace hangman_Nicolas_Brun
         }
 
         private void NouveauMot()
+{
+    // Choisir un nouveau mot au hasard
+    int index = random.Next(mots.Length);
+    motADeviner = mots[index];
+
+    // Cacher les lettres
+    motCache = "";
+
+    for (int i = 0; i < motADeviner.Length; i++)
+    {
+        motCache = motCache + "_ ";
+    }
+
+    // Réinitialiser les erreurs
+    erreurs = 0;
+
+    // Réinitialiser les lettres utilisées
+    lettresUtilisees = "";
+
+    // Réinitialiser la partie
+    partieTerminee = false;
+
+    // Réinitialiser les boutons
+    ReinitialiserBoutons();
+
+    // Afficher le mot caché
+    txtMot.Text = motCache;
+
+    // Afficher le pendu
+    AfficherPendu();
+}
+
+        private void ReinitialiserBoutons()
         {
-            // Choisir un mot au hasard
-            int index = random.Next(mots.Length);
-            motADeviner = mots[index];
+            bouton_a.IsEnabled = true;
+            bouton_b.IsEnabled = true;
+            bouton_c.IsEnabled = true;
+            bouton_d.IsEnabled = true;
+            bouton_e.IsEnabled = true;
+            bouton_f.IsEnabled = true;
+            bouton_g.IsEnabled = true;
+            bouton_h.IsEnabled = true;
+            bouton_i.IsEnabled = true;
+            bouton_j.IsEnabled = true;
+            bouton_k.IsEnabled = true;
+            bouton_l.IsEnabled = true;
+            bouton_m.IsEnabled = true;
+            bouton_n.IsEnabled = true;
+            bouton_o.IsEnabled = true;
+            bouton_p.IsEnabled = true;
+            bouton_q.IsEnabled = true;
+            bouton_r.IsEnabled = true;
+            bouton_s.IsEnabled = true;
+            bouton_t.IsEnabled = true;
+            bouton_u.IsEnabled = true;
+            bouton_v.IsEnabled = true;
+            bouton_w.IsEnabled = true;
+            bouton_x.IsEnabled = true;
+            bouton_y.IsEnabled = true;
+            bouton_z.IsEnabled = true;
 
-            // Cacher toutes les lettres
-            motCache = string.Join(" ", Enumerable.Repeat("_", motADeviner.Length));
-
-            // Réinitialiser les erreurs
-            erreurs = 0;
-
-            // Réinitialiser les lettres utilisées
-            lettresUtilisees = "";
-
-            // Afficher le mot caché
-            txtMot.Text = motCache;
+            bouton_a.ClearValue(Button.BackgroundProperty);
+            bouton_b.ClearValue(Button.BackgroundProperty);
+            bouton_c.ClearValue(Button.BackgroundProperty);
+            bouton_d.ClearValue(Button.BackgroundProperty);
+            bouton_e.ClearValue(Button.BackgroundProperty);
+            bouton_f.ClearValue(Button.BackgroundProperty);
+            bouton_g.ClearValue(Button.BackgroundProperty);
+            bouton_h.ClearValue(Button.BackgroundProperty);
+            bouton_i.ClearValue(Button.BackgroundProperty);
+            bouton_j.ClearValue(Button.BackgroundProperty);
+            bouton_k.ClearValue(Button.BackgroundProperty);
+            bouton_l.ClearValue(Button.BackgroundProperty);
+            bouton_m.ClearValue(Button.BackgroundProperty);
+            bouton_n.ClearValue(Button.BackgroundProperty);
+            bouton_o.ClearValue(Button.BackgroundProperty);
+            bouton_p.ClearValue(Button.BackgroundProperty);
+            bouton_q.ClearValue(Button.BackgroundProperty);
+            bouton_r.ClearValue(Button.BackgroundProperty);
+            bouton_s.ClearValue(Button.BackgroundProperty);
+            bouton_t.ClearValue(Button.BackgroundProperty);
+            bouton_u.ClearValue(Button.BackgroundProperty);
+            bouton_v.ClearValue(Button.BackgroundProperty);
+            bouton_w.ClearValue(Button.BackgroundProperty);
+            bouton_x.ClearValue(Button.BackgroundProperty);
+            bouton_y.ClearValue(Button.BackgroundProperty);
+            bouton_z.ClearValue(Button.BackgroundProperty);
         }
 
-        private void VerifierLettre(char lettre)
+        private void VerifierLettre(char lettre, Button bouton)
         {
+            if (partieTerminee == true)
+            {
+                return;
+            }
+
             if (lettresUtilisees.Contains(lettre))
             {
                 return;
             }
 
-            lettresUtilisees += lettre;
+            lettresUtilisees = lettresUtilisees + lettre;
+
+            // Désactiver le bouton
+            bouton.IsEnabled = false;
 
             if (motADeviner.Contains(lettre))
             {
-                char[] caracteres = motCache.Replace(" ", "").ToCharArray();
+                // Bonne lettre : bouton vert
+                bouton.Background = Brushes.LightGreen;
+
+                char[] caracteres = motADeviner.ToCharArray();
 
                 for (int i = 0; i < motADeviner.Length; i++)
                 {
@@ -107,183 +192,225 @@ namespace hangman_Nicolas_Brun
                     {
                         caracteres[i] = lettre;
                     }
+                    else
+                    {
+                        caracteres[i] = motCache[i * 2];
+                    }
                 }
 
-                motCache = string.Join(" ", caracteres);
+                motCache = "";
+
+                for (int i = 0; i < caracteres.Length; i++)
+                {
+                    motCache = motCache + caracteres[i] + " ";
+                }
 
                 txtMot.Text = motCache;
 
                 if (!motCache.Contains('_'))
                 {
+                    partieTerminee = true;
                     MessageBox.Show("Bravo ! Tu as gagné !");
                 }
             }
             else
             {
+                // Mauvaise lettre : bouton rouge
+                bouton.Background = Brushes.LightCoral;
+
                 erreurs++;
+
+                AfficherPendu();
 
                 if (erreurs >= erreursMax)
                 {
+                    partieTerminee = true;
                     MessageBox.Show("Perdu ! Le mot était : " + motADeviner);
                 }
             }
         }
 
+        private void AfficherPendu()
+        {
+            // Toutes les images du pendu
+            Image[] images =
+            {
+        Img_Pendu1,
+        Img_Pendu2,
+        Img_Pendu3,
+        Img_Pendu4,
+        Img_Pendu5,
+        Img_Pendu6,
+        Img_Pendu7
+    };
 
+            // Cacher toutes les images sauf celle correspondant aux erreurs
+            for (int i = 0; i < images.Length; i++)
+            {
+                if (i == erreurs)
+                {
+                    images[i].Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    images[i].Visibility = Visibility.Collapsed;
+                }
+            }
+        }
 
         private void bouton_a_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('a');
+            VerifierLettre('a', (Button)sender);
 
         }
 
         private void bouton_b_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('b');
+            VerifierLettre('b', (Button)sender);
 
         }
 
         private void bouton_c_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('c');
+            VerifierLettre('c', (Button)sender);
 
         }
 
         private void bouton_d_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('d');
+            VerifierLettre('d', (Button)sender);
 
         }
 
         private void bouton_e_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('e');
+            VerifierLettre('e', (Button)sender);
 
         }
 
         private void bouton_f_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('f');
+            VerifierLettre('f', (Button)sender);
 
         }
 
         private void bouton_g_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('g');
+            VerifierLettre('g', (Button)sender);
 
         }
 
         private void bouton_h_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('h');
+            VerifierLettre('h', (Button)sender);
 
         }
 
         private void bouton_i_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('i');
+            VerifierLettre('i', (Button)sender);
 
         }
 
         private void bouton_j_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('j');
+            VerifierLettre('j', (Button)sender);
 
         }
 
         private void bouton_k_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('k');
+            VerifierLettre('k', (Button)sender);
 
         }
 
         private void bouton_l_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('l');
+            VerifierLettre('l', (Button)sender);
 
         }
 
         private void bouton_m_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('m');
+            VerifierLettre('m', (Button)sender);
 
         }
 
         private void bouton_n_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('n');
+            VerifierLettre('n', (Button)sender);
 
         }
 
         private void bouton_o_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('o');
+            VerifierLettre('o', (Button)sender);
 
         }
 
         private void bouton_p_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('p');
+            VerifierLettre('p', (Button)sender);
 
         }
 
         private void bouton_q_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('q');
+            VerifierLettre('q', (Button)sender);
 
         }
 
         private void bouton_r_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('r');
+            VerifierLettre('r', (Button)sender);
 
         }
 
         private void bouton_s_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('s');
+            VerifierLettre('s', (Button)sender);
 
         }
 
         private void bouton_t_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('t');
+            VerifierLettre('t', (Button)sender);
 
         }
 
         private void bouton_u_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('u');
+            VerifierLettre('u', (Button)sender);
 
         }
 
         private void bouton_v_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('v');
+            VerifierLettre('v', (Button)sender);
 
         }
 
         private void bouton_w_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('w');
+            VerifierLettre('w', (Button)sender);
 
         }
 
         private void bouton_x_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('x');
+            VerifierLettre('x', (Button)sender);
 
         }
 
         private void bouton_y_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('y');
+            VerifierLettre('y', (Button)sender);
 
         }
 
         private void bouton_z_Click(object sender, RoutedEventArgs e)
         {
-            VerifierLettre('z');
+            VerifierLettre('z', (Button)sender);
 
         }
 
