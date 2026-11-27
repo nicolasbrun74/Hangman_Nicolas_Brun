@@ -189,7 +189,7 @@
                FontWeight="Bold"
                Foreground="Black"
                HorizontalAlignment="Center"
-               Margin="70,-35,-50,0"/>
+               Margin="90,-35,-50,0"/>
 
                <!--**************************************** End of mot à deviner ******************************************************-->
 
