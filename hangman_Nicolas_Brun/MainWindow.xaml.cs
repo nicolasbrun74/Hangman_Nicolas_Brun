@@ -1,5 +1,4 @@
 ﻿using System.IO;
-using System.Security.Policy;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -16,11 +15,11 @@ namespace hangman_Nicolas_Brun
 
         //<!--**************************************** Zone variables *****************************************************-->
 
-        private Random random = new Random();
+        private Random random = new Random(); //Permet de générer un nombre au hasard.
         MediaPlayer playMedia = new MediaPlayer();
 
         private DispatcherTimer timer;
-        private int tempsRestant = 60;
+        private int tempsRestant = 60; //Stocke le temps restant sous forme de nombre entier.
 
         // Mot à deviner
         private string motADeviner;
@@ -41,7 +40,8 @@ namespace hangman_Nicolas_Brun
         private string lettresUtilisees = "";
 
         // Tableau des thèmes et des mots
-        private List<string> mots = new List<string>();
+        private List<string> mots = new List<string>(); // Liste qui stocke tous les mots récupérés dans le fichier texte.
+
 
         //<!--**************************************** Fin Zone variables *****************************************************-->
 
@@ -54,15 +54,15 @@ namespace hangman_Nicolas_Brun
 
             ChargerMots();
 
-            var uri = new Uri(@"Musique/Jungle_music.mp3", UriKind.Relative);
+            var uri = new Uri(@"Musique/Jungle_music.mp3", UriKind.Relative); //Permet de définir le chemin d'accès au fichier audio.
 
             playMedia.Open(uri);
             playMedia.Play();
 
             // Initialisation du chronomètre
             timer = new DispatcherTimer();
-            timer.Interval = new TimeSpan(0, 0, 1);
-            timer.Tick += new EventHandler(timer_tick);
+            timer.Interval = new TimeSpan(0, 0, 1); //Permet de définir une durée
+            timer.Tick += new EventHandler(timer_tick); //Associe un événement à une méthode qui sera exécutée.
 
             NouveauMot();
         }
@@ -111,10 +111,13 @@ namespace hangman_Nicolas_Brun
 
         //<!--**************************************** Fin Zone Chronomètre *****************************************************-->
 
+
+        //<!--**************************************** Zone Nouveau mot *****************************************************-->
+
         private void NouveauMot()
 {
             // Choisir un nouveau mot au hasard
-            int index = random.Next(mots.Count);
+            int index = random.Next(mots.Count); 
             motADeviner = mots[index];
 
     // Cacher les lettres
@@ -122,8 +125,8 @@ namespace hangman_Nicolas_Brun
 
     for (int i = 0; i < motADeviner.Length; i++)
     {
-        motCache = motCache + "_ ";
-    }
+        motCache = motCache + "_ "; //Ajoute un tiret pour cacher chaque lettre du mot.
+            }
 
     // Réinitialiser les erreurs
     erreurs = 0;
@@ -150,9 +153,13 @@ namespace hangman_Nicolas_Brun
             timer.Start();
         }
 
-        private void ReinitialiserBoutons()
+        //<!--**************************************** Fin Zone Nouveau mot *****************************************************-->
+
+        //<!--**************************************** Zone Réinitialisation des boutons *****************************************************-->
+
+        private void ReinitialiserBoutons() //Supprime la couleur personnalisée du bouton pour rétablir sa valeur par défaut.
         {
-            bouton_a.IsEnabled = true;
+            bouton_a.IsEnabled = true; //Le bouton « A » redevient utilisable.
             bouton_b.IsEnabled = true;
             bouton_c.IsEnabled = true;
             bouton_d.IsEnabled = true;
@@ -179,7 +186,7 @@ namespace hangman_Nicolas_Brun
             bouton_y.IsEnabled = true;
             bouton_z.IsEnabled = true;
 
-            bouton_a.ClearValue(Button.BackgroundProperty);
+            bouton_a.ClearValue(Button.BackgroundProperty); //Supprimes la couleur personnalisée du bouton A.
             bouton_b.ClearValue(Button.BackgroundProperty);
             bouton_c.ClearValue(Button.BackgroundProperty);
             bouton_d.ClearValue(Button.BackgroundProperty);
@@ -207,6 +214,10 @@ namespace hangman_Nicolas_Brun
             bouton_z.ClearValue(Button.BackgroundProperty);
         }
 
+        //<!--**************************************** Fin Zone Réinitialisation des boutons *****************************************************-->
+
+        //<!--**************************************** Zone Vérification de la lettre *****************************************************-->
+
         private void VerifierLettre(char lettre, Button bouton)
         {
             if (partieTerminee)
@@ -226,8 +237,6 @@ namespace hangman_Nicolas_Brun
 
             if (motADeviner.Contains(lettre))
             {
-                // Bonne lettre : bouton vert
-                bouton.Background = Brushes.LightGreen;
 
                 char[] caracteres = motADeviner.ToCharArray();
 
@@ -247,33 +256,37 @@ namespace hangman_Nicolas_Brun
 
                 for (int i = 0; i < caracteres.Length; i++)
                 {
-                    motCache = motCache + caracteres[i] + " ";
+                    motCache = motCache + caracteres[i] + " "; //Ajoute un espace après chaque caractère affiché.
                 }
 
                 txtMot.Text = motCache;
 
-                if (!motCache.Contains('_'))
+                if (!motCache.Contains('_')) //Vérifie qu'il ne reste plus de tiret dans le mot.
                 {
                     partieTerminee = true;
-                    MessageBox.Show("Bravo ! Tu as gagné !");
+                    timer.Stop(); // Arrête le chronomètre.
+                    MessageBox.Show("Bravo ! Tu as gagné !"); //Affiche une fenêtre avec un message à l'utilisateur.
                 }
             }
             else
             {
-                // Mauvaise lettre : bouton rouge
-                bouton.Background = Brushes.LightCoral;
 
-                erreurs++;
+                erreurs++; //Ajoute une erreur au compteur.
 
-                AfficherPendu();
+                AfficherPendu(); //Actualise l'image du pendu.
 
-                if (erreurs >= erreursMax)
+                if (erreurs >= erreursMax) //Vérifie si le nombre maximum d'erreurs est atteint.
                 {
                     partieTerminee = true;
+                    timer.Stop(); // Arrête le chronomètre.
                     MessageBox.Show("Perdu ! Le mot était : " + motADeviner);
                 }
             }
         }
+
+        //<!--**************************************** Fin Zone Vérification de la lettre *****************************************************-->
+
+        //<!--**************************************** Zone Affichage du pendu *****************************************************-->
 
         private void AfficherPendu()
         {
@@ -294,7 +307,7 @@ namespace hangman_Nicolas_Brun
             {
                 if (i == erreurs)
                 {
-                    images[i].Visibility = Visibility.Visible;
+                    images[i].Visibility = Visibility.Visible; //Permet d'afficher ou de cacher une image.
                 }
                 else
                 {
@@ -303,166 +316,29 @@ namespace hangman_Nicolas_Brun
             }
         }
 
-        private void bouton_a_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('a', (Button)sender);
+        //<!--**************************************** Fin Zone Affichage du pendu *****************************************************-->
 
+        //<!--**************************************** Zone Gestion du clic sur les lettres *****************************************************-->
+
+        private void bouton_lettre_Click(object sender, RoutedEventArgs e)
+        {
+            Button bouton = sender as Button;
+
+            char lettre = char.ToLower(bouton.Content.ToString()[0]);
+
+            VerifierLettre(lettre, bouton);
         }
 
-        private void bouton_b_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('b', (Button)sender);
+        //<!--**************************************** Fin Zone Gestion du clic sur les lettres *****************************************************-->
 
-        }
-
-        private void bouton_c_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('c', (Button)sender);
-
-        }
-
-        private void bouton_d_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('d', (Button)sender);
-
-        }
-
-        private void bouton_e_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('e', (Button)sender);
-
-        }
-
-        private void bouton_f_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('f', (Button)sender);
-
-        }
-
-        private void bouton_g_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('g', (Button)sender);
-
-        }
-
-        private void bouton_h_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('h', (Button)sender);
-
-        }
-
-        private void bouton_i_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('i', (Button)sender);
-
-        }
-
-        private void bouton_j_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('j', (Button)sender);
-
-        }
-
-        private void bouton_k_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('k', (Button)sender);
-
-        }
-
-        private void bouton_l_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('l', (Button)sender);
-
-        }
-
-        private void bouton_m_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('m', (Button)sender);
-
-        }
-
-        private void bouton_n_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('n', (Button)sender);
-
-        }
-
-        private void bouton_o_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('o', (Button)sender);
-
-        }
-
-        private void bouton_p_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('p', (Button)sender);
-
-        }
-
-        private void bouton_q_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('q', (Button)sender);
-
-        }
-
-        private void bouton_r_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('r', (Button)sender);
-
-        }
-
-        private void bouton_s_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('s', (Button)sender);
-
-        }
-
-        private void bouton_t_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('t', (Button)sender);
-
-        }
-
-        private void bouton_u_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('u', (Button)sender);
-
-        }
-
-        private void bouton_v_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('v', (Button)sender);
-
-        }
-
-        private void bouton_w_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('w', (Button)sender);
-
-        }
-
-        private void bouton_x_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('x', (Button)sender);
-
-        }
-
-        private void bouton_y_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('y', (Button)sender);
-
-        }
-
-        private void bouton_z_Click(object sender, RoutedEventArgs e)
-        {
-            VerifierLettre('z', (Button)sender);
-
-        }
+        //<!--**************************************** Zone Nouveau mot (bouton) *****************************************************-->
 
         private void bouton_nouveauMot_click(object sender, RoutedEventArgs e)
         {
             NouveauMot();
 
         }
+        //<!--**************************************** Fin Zone Nouveau mot (bouton) *****************************************************-->
+
     }
 }

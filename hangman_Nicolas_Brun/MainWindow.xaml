@@ -23,6 +23,9 @@
     <!--**************************************** End of Zone fond ecran *****************************************************-->
 
         <Viewbox Stretch="Uniform">
+            
+            <!-- Le Viewbox permet d'adapter la taille du contenu à la fenêtre tout en conservant ses proportions. -->
+
 
             <Grid Width="960" Height="540">
 
@@ -117,44 +120,44 @@
                             <ColumnDefinition Width="75"/>
                         </Grid.ColumnDefinitions>
 
-                        <Button x:Name="bouton_a" Grid.Row="0" Grid.Column="0" Content="A" Click="bouton_a_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
-                        <Button x:Name="bouton_b" Grid.Row="0" Grid.Column="1" Content="B" Click="bouton_b_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
-                        <Button x:Name="bouton_c" Grid.Row="0" Grid.Column="2" Content="C" Click="bouton_c_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
-                        <Button x:Name="bouton_d" Grid.Row="0" Grid.Column="3" Content="D" Click="bouton_d_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_a" Grid.Row="0" Grid.Column="0" Content="A" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_b" Grid.Row="0" Grid.Column="1" Content="B" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_c" Grid.Row="0" Grid.Column="2" Content="C" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_d" Grid.Row="0" Grid.Column="3" Content="D" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
 
                         <!-- Ligne 2 -->
-                        <Button x:Name="bouton_e" Grid.Row="1" Grid.Column="0" Content="E" Click="bouton_e_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
-                        <Button x:Name="bouton_f" Grid.Row="1" Grid.Column="1" Content="F" Click="bouton_f_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
-                        <Button x:Name="bouton_g" Grid.Row="1" Grid.Column="2" Content="G" Click="bouton_g_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
-                        <Button x:Name="bouton_h" Grid.Row="1" Grid.Column="3" Content="H" Click="bouton_h_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_e" Grid.Row="1" Grid.Column="0" Content="E" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_f" Grid.Row="1" Grid.Column="1" Content="F" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_g" Grid.Row="1" Grid.Column="2" Content="G" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_h" Grid.Row="1" Grid.Column="3" Content="H" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
 
                         <!-- Ligne 3 -->
-                        <Button x:Name="bouton_i" Grid.Row="2" Grid.Column="0" Content="I" Click="bouton_i_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
-                        <Button x:Name="bouton_j" Grid.Row="2" Grid.Column="1" Content="J" Click="bouton_j_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
-                        <Button x:Name="bouton_k" Grid.Row="2" Grid.Column="2" Content="K" Click="bouton_k_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
-                        <Button x:Name="bouton_l" Grid.Row="2" Grid.Column="3" Content="L" Click="bouton_l_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_i" Grid.Row="2" Grid.Column="0" Content="I" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_j" Grid.Row="2" Grid.Column="1" Content="J" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_k" Grid.Row="2" Grid.Column="2" Content="K" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_l" Grid.Row="2" Grid.Column="3" Content="L" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
 
                         <!-- Ligne 4 -->
-                        <Button x:Name="bouton_m" Grid.Row="3" Grid.Column="0" Content="M" Click="bouton_m_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
-                        <Button x:Name="bouton_n" Grid.Row="3" Grid.Column="1" Content="N" Click="bouton_n_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
-                        <Button x:Name="bouton_o" Grid.Row="3" Grid.Column="2" Content="O" Click="bouton_o_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
-                        <Button x:Name="bouton_p" Grid.Row="3" Grid.Column="3" Content="P" Click="bouton_p_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_m" Grid.Row="3" Grid.Column="0" Content="M" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_n" Grid.Row="3" Grid.Column="1" Content="N" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_o" Grid.Row="3" Grid.Column="2" Content="O" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_p" Grid.Row="3" Grid.Column="3" Content="P" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
 
                         <!-- Ligne 5 -->
-                        <Button x:Name="bouton_q" Grid.Row="4" Grid.Column="0" Content="Q" Click="bouton_q_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
-                        <Button x:Name="bouton_r" Grid.Row="4" Grid.Column="1" Content="R" Click="bouton_r_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
-                        <Button x:Name="bouton_s" Grid.Row="4" Grid.Column="2" Content="S" Click="bouton_s_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
-                        <Button x:Name="bouton_t" Grid.Row="4" Grid.Column="3" Content="T" Click="bouton_t_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_q" Grid.Row="4" Grid.Column="0" Content="Q" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_r" Grid.Row="4" Grid.Column="1" Content="R" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_s" Grid.Row="4" Grid.Column="2" Content="S" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_t" Grid.Row="4" Grid.Column="3" Content="T" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
 
                         <!-- Ligne 6 -->
-                        <Button x:Name="bouton_u" Grid.Row="5" Grid.Column="0" Content="U" Click="bouton_u_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
-                        <Button x:Name="bouton_v" Grid.Row="5" Grid.Column="1" Content="V" Click="bouton_v_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
-                        <Button x:Name="bouton_w" Grid.Row="5" Grid.Column="2" Content="W" Click="bouton_w_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
-                        <Button x:Name="bouton_x" Grid.Row="5" Grid.Column="3" Content="X" Click="bouton_x_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_u" Grid.Row="5" Grid.Column="0" Content="U" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_v" Grid.Row="5" Grid.Column="1" Content="V" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_w" Grid.Row="5" Grid.Column="2" Content="W" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_x" Grid.Row="5" Grid.Column="3" Content="X" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
 
                         <!-- Ligne 7 -->
-                        <Button x:Name="bouton_y" Grid.Row="6" Grid.Column="0" Content="Y" Click="bouton_y_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
-                        <Button x:Name="bouton_z" Grid.Row="6" Grid.Column="1" Content="Z" Click="bouton_z_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_y" Grid.Row="6" Grid.Column="0" Content="Y" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
+                        <Button x:Name="bouton_z" Grid.Row="6" Grid.Column="1" Content="Z" Click="bouton_lettre_Click" Margin="2" FontWeight="Bold" Background="#F3E5AB"/>
 
                     </Grid>
 
@@ -186,30 +189,27 @@
                FontWeight="Bold"
                Foreground="Black"
                HorizontalAlignment="Center"
-               Margin="50,-35,-50,0"/>
+               Margin="70,-35,-50,0"/>
 
                <!--**************************************** End of mot à deviner ******************************************************-->
 
 
                 </Grid>
-        <Grid.Resources>
-            <Style TargetType="{x:Type Button}">
-                <Setter Property="Margin" Value="5"/>
-                <Setter Property="Background" Value="#FEFBE8"/>
-                <Setter Property="Foreground" Value="Black"/>
-                <Setter Property="FontSize" Value="23"/>
+                <Grid.Resources>
+                    <Style TargetType="{x:Type Button}">
+                        <Setter Property="Margin" Value="5"/>
+                        <Setter Property="Background" Value="#F3E5AB"/>
+                        <Setter Property="Foreground" Value="Black"/>
+                        <Setter Property="FontSize" Value="23"/>
 
-                <Style.Resources>
-                    <Style TargetType="Border">
-                        <Setter Property="CornerRadius" Value="8"/>
+                        <Style.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="8"/>
+                            </Style>
+                        </Style.Resources>
                     </Style>
-                </Style.Resources>
-            </Style>
-        </Grid.Resources>
-
+                </Grid.Resources>
             </Grid>
-
         </Viewbox>
-
     </Grid>
 </Window>
